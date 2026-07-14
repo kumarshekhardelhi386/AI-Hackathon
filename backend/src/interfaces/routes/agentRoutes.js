@@ -27,4 +27,13 @@ router.post('/', agentValidator.create, validate, agentController.create);
 // GET  /api/v1/agents
 router.get('/', agentController.list);
 
+// GET    /api/v1/agents/:id
+router.get('/:id', agentController.getById);
+
+// PUT    /api/v1/agents/:id
+router.put('/:id', agentValidator.update, validate, agentController.update);
+
+// DELETE /api/v1/agents/:id
+router.delete('/:id', agentController.remove);
+
 module.exports = router;

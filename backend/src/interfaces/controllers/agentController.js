@@ -22,6 +22,43 @@
 const { agentService } = require('../../infrastructure/container');
 
 /**
+ * GET /api/v1/agents/:id
+ */
+const getById = async (req, res, next) => {
+  try {
+    const agent = await agentService.getAgent(req.params.id);
+    res.status(200).json({ success: true, data: agent });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * PUT /api/v1/agents/:id
+ * Body: partial agent fields
+ */
+const update = async (req, res, next) => {
+  try {
+    const agent = await agentService.updateAgent(req.params.id, req.body);
+    res.status(200).json({ success: true, data: agent });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * DELETE /api/v1/agents/:id
+ */
+const remove = async (req, res, next) => {
+  try {
+    await agentService.deleteAgent(req.params.id);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
  * POST /api/v1/agents
  * Body: { name, description?, systemPrompt, model?, temperature?, maxTokens? }
  */
@@ -61,4 +98,4 @@ const generatePrompt = async (req, res, next) => {
   }
 };
 
-module.exports = { create, list, generatePrompt };
+module.exports = { create, list, generatePrompt, getById, update, remove };
