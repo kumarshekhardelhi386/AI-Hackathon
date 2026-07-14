@@ -14,7 +14,8 @@ import React, { useState } from 'react';
 import {
   Box, TextField, MenuItem, Slider, Typography,
   Button, Stack, CircularProgress, InputAdornment,
-  Chip, Divider,
+  Chip, Divider, Collapse, Alert,
+  List, ListItem, ListItemIcon, ListItemText,
 } from '@mui/material';
 import SmartToyIcon       from '@mui/icons-material/SmartToy';
 import AutoFixHighIcon    from '@mui/icons-material/AutoFixHigh';
@@ -100,6 +101,9 @@ const AgentForm = ({ initialValues = null, onSubmit, onChange, loading = false }
   const [errors,             setErrors]             = useState({});
   const [touched,            setTouched]            = useState({});
   const [selectedTemplateId, setSelectedTemplateId] = useState(null);
+  const [generating,         setGenerating]         = useState(false);
+  const [genError,           setGenError]           = useState(null);
+  const [generatedMeta,      setGeneratedMeta]      = useState(null);
 
   const isEdit = Boolean(initialValues);
 
